@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Hobbies</title>
+  <meta name="description" content="A simple personal page listing hobbies." />
+  <style>
+    :root{
+      --bg:#f7f8fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#2563eb;
+      --radius:12px;
+      --maxw:980px;
+      --gap:18px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #0f172a;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--bg);}
+
+    .wrap{
+      max-width:var(--maxw);
+      margin:36px auto;
+      padding:28px;
+      display:grid;
+      gap:var(--gap);
+    }
+
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+
+    .logo{
+      width:64px;height:64px;
+      flex:0 0 64px;
+      display:grid;
+      place-items:center;
+      border-radius:12px;
+      background:linear-gradient(180deg,#eff6ff,white);
+      box-shadow:0 6px 18px rgba(16,24,40,0.06);
+    }
+    .logo svg{width:38px;height:38px;display:block}
+
+    h1{
+      margin:0;
+      font-size:1.6rem;
+      line-height:1.05;
+    }
+
+    p.lead{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.98rem;
+    }
+
+    nav{
+      display:flex;
+      gap:10px;
+      margin-left:auto;
+    }
+    nav a{
+      text-decoration:none;
+      color:var(--accent);
+      font-size:0.95rem;
+      padding:8px 10px;
+      border-radius:8px;
+    }
+    nav a:focus{outline:3px solid rgba(37,99,235,0.15);}
+
+    main{
+      display:grid;
+      gap:18px;
+      grid-template-columns: 1fr;
+    }
+
+    /* hobby cards */
+    .grid{
+      display:grid;
+      gap:16px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow:0 8px 20px rgba(16,24,40,0.04);
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+    }
+
+    .thumb{
+      width:96px;
+      height:72px;
+      border-radius:10px;
+      flex:0 0 96px;
+      background:linear-gradient(180deg,#eef2ff,#fff);
+      display:grid;
+      place-items:center;
+      font-size:0.9rem;
+      color:var(--muted);
+      overflow:hidden;
+    }
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .content h3{margin:0 0 6px 0;font-size:1.05rem}
+    .content p{margin:0;color:var(--muted);font-size:0.95rem}
+    .meta{margin-top:8px;font-size:0.85rem;color:#475569}
+
+    footer{
+      margin-top:6px;
+      padding-top:8px;
+      border-top:1px solid rgba(15,23,42,0.04);
+      color:var(--muted);
+      font-size:0.9rem;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+
+    /* accessible focus */
+    a,button{transition:box-shadow .12s ease}
+    a:focus, button:focus {outline:none; box-shadow: 0 0 0 3px rgba(37,99,235,0.12); border-radius:8px;}
+
+    /* small screens tweaks */
+    @media (max-width:520px){
+      .logo{width:52px;height:52px;flex:0 0 52px}
+      .thumb{width:72px;height:56px;flex:0 0 72px}
+      .wrap{padding:18px;margin:18px}
+      header{gap:10px}
+    }
+
+    /* print */
+    @media print{
+      body{background:white}
+      .wrap{box-shadow:none}
+      nav, footer{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="document">
+    <header>
+      <div class="logo" aria-hidden="true">
+        <!-- simple SVG icon (camera + book combo) -->
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="6" y="10" width="52" height="36" rx="6" stroke="#2563eb" stroke-width="2" fill="#fff"/>
+          <circle cx="32" cy="28" r="8" stroke="#2563eb" stroke-width="1.8" fill="#eff6ff"/>
+          <rect x="12" y="48" width="40" height="6" rx="2" fill="#e6eefc"/>
+        </svg>
+      </div>
+
+      <div>
+        <h1 id="page-title">My Hobbies</h1>
+        <p class="lead">A short page about things I enjoy — quick, simple, and easy to update.</p>
+      </div>
+
+      <nav aria-label="Quick links">
+        <a href="#hobby-reading">Reading</a>
+        <a href="#hobby-hiking">Hiking</a>
+        <a href="#hobby-cooking">Cooking</a>
+      </nav>
+    </header>
+
+    <main>
+      <section aria-labelledby="about-heading">
+        <h2 id="about-heading" style="font-size:1.05rem;margin:0 0 10px 0">About this page</h2>
+        <p style="margin:0;color:var(--muted)">This is a simple, static page with no moving parts. To customize, change the headings, text, or images below. Each hobby is a semantic region for screen readers.</p>
+      </section>
+
+      <section class="grid" aria-label="Hobbies list">
+
+        <!-- Hobby 1 -->
+        <article id="hobby-reading" class="card" aria-labelledby="h-reading">
+          <div class="thumb" aria-hidden="true">
+            <!-- Replace the src with your image or remove <img> to keep gradient -->
+            <img src="https://via.placeholder.com/300x200?text=Books" alt="Pile of books" />
+          </div>
+          <div class="content">
+            <h3 id="h-reading">Reading</h3>
+            <p>I enjoy reading a mix of fiction and non-fiction. Favorites include contemporary novels, science writing, and history. Reading helps me relax and keeps my curiosity alive.</p>
+            <div class="meta">Typical time: evenings · Favorite: historical nonfiction</div>
+          </div>
+        </article>
+
+        <!-- Hobby 2 -->
+        <article id="hobby-hiking" class="card" aria-labelledby="h-hiking">
+          <div class="thumb" aria-hidden="true">
+            <img src="https://via.placeholder.com/300x200?text=Hikes" alt="Trail in the woods" />
+          </div>
+          <div class="content">
+            <h3 id="h-hiking">Hiking</h3>
+            <p>I love exploring local trails and weekend backpacking trips. Hiking clears my head and gives a good dose of fresh air and exercise.</p>
+            <div class="meta">Typical time: weekends · Gear: light daypack</div>
+          </div>
+        </article>
+
+        <!-- Hobby 3 -->
+        <article id="hobby-cooking" class="card" aria-labelledby="h-cooking">
+          <div class="thumb" aria-hidden="true">
+            <img src="https://via.placeholder.com/300x200?text=Cooking" alt="Simple home-cooked meal" />
+          </div>
+          <div class="content">
+            <h3 id="h-cooking">Cooking</h3>
+            <p>I like trying easy recipes that use a few fresh ingredients. Favorites: one-pot pasta, stir-fries, and weekend baking experiments.</p>
+            <div class="meta">Typical time: evenings · Favorite dish: shakshuka</div>
+          </div>
+        </article>
+
+        <!-- Hobby 4 (example editable) -->
+        <article id="hobby-photo" class="card" aria-labelledby="h-photo">
+          <div class="thumb" aria-hidden="true">
+            <img src="https://via.placeholder.com/300x200?text=Photo" alt="Camera and photos" />
+          </div>
+          <div class="content">
+            <h3 id="h-photo">Photography</h3>
+            <p>I enjoy photographing landscapes and street scenes. I use a small mirrorless camera and like to experiment with light and composition.</p>
+            <div class="meta">Typical time: weekends · Favorite lens: 35mm</div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- optional section for contact / social -->
+      <section aria-labelledby="contact-heading" style="margin-top:6px">
+        <h2 id="contact-heading" style="font-size:1.05rem;margin:0 0 10px 0">Contact</h2>
+        <p style="margin:0;color:var(--muted)">If you'd like to connect, replace this line with your preferred contact method — email, social handle, or none.</p>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>Built with a simple static HTML template.</div>
+      <div>Last edited: <time datetime="">— edit this date —</time></div>
+    </footer>
+  </div>
+</body>
+</html>
